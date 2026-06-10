@@ -1,0 +1,33 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="whiteGlow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <path
+    d="M60 10
+       C82 32 95 55 90 75
+       C85 100 70 110 60 110
+       C40 110 25 95 25 75
+       C25 55 38 40 50 25
+       C55 18 58 14 60 10Z"
+    fill="#ffffff"
+    filter="url(#whiteGlow)"
+  />
+
+  <path
+    d="M60 35
+       C70 48 73 62 70 75
+       C66 85 60 92 60 92
+       C52 92 46 84 46 74
+       C46 62 52 52 57 44
+       C58 40 59 37 60 35Z"
+    fill="#ffffff"
+    opacity="0.6"
+  />
+</svg>

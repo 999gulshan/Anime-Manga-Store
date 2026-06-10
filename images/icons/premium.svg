@@ -1,0 +1,54 @@
+<svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Diamond -->
+  <path
+    d="M60 20
+       L90 50
+       L60 100
+       L30 50 Z"
+    fill="none"
+    stroke="#facc15"
+    stroke-width="3"
+    filter="url(#glow)"
+  />
+
+  <!-- Crown -->
+  <path
+    d="M35 40
+       L50 25
+       L60 40
+       L70 25
+       L85 40"
+    fill="none"
+    stroke="white"
+    stroke-width="3"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Center Star -->
+  <path
+    d="M60 45
+       L63 55
+       L73 55
+       L65 61
+       L68 71
+       L60 65
+       L52 71
+       L55 61
+       L47 55
+       L57 55 Z"
+    fill="white"
+  />
+
+</svg>
