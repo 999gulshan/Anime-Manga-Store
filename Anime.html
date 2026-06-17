@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>>
+    <link rel="shortcut icon" href="images/gulshan1.png" type="image/x-icon" />
+    <style>
+      .active-link {
+      color: #facc15;
+      font-weight: 600;
+      background: rgba(250, 204, 21, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+    </style>
+  </head>
+    <body class="bg-black w-full overflow-x-hidden">
+      
+    <!-- Navbar -->
+<nav class="px-3 sm:px-4 md:px-6 py-3">
+
+  <!-- Top Row -->
+  <div class="flex justify-between items-center">
+
+    <!-- Logo -->
+    <div class="logo">
+      <img
+        src="images/gulshan1.png"
+        alt="logo"
+        draggable="false"
+        class="w-8 h-8 sm:w-16 sm:h-16 md:w-20 md:h-20"
+      />
+    </div>
+
+    <!-- Right Side -->
+    <div class="userInfo flex items-center gap-2 md:gap-5 relative z-10">
+
+  <!-- Search -->
+  <div class="flex items-center gap-2">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search Anime..."
+      class="w-20 sm:w-44 md:w-36 lg:w-56 xl:w-[20rem] px-2 py-1 rounded-md text-black text-[10px] sm:text-sm text-white border-1 border-solid border-white"
+    />
+  </div>
+
+  <!-- Logout -->
+  <button id="logoutBtn" class="hidden px-3 py-1 rounded text-white transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] active:scale-95 cursor-pointer">
+    Logout
+  </button>
+
+  <!-- Cart -->
+  <a href="cart.html">
+    <img
+      src="images/icons/cart.svg"
+      alt="cart"
+      class="w-4 sm:w-5 md:w-6 cursor-pointer hover:scale-110 transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] nav-link"
+      draggable="false"
+    />
+  </a>
+
+</div>
+</div>
+
+  <!-- Menu -->
+  <div
+  class="itemList relative z-50 text-white flex justify-center flex-wrap gap-4 md:gap-14 text-xs sm:text-sm md:text-base mt-6 md:mt-0"
+>
+  <a href="home.html" class="hover:text-yellow-400 transition hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] nav-link">Home</a>
+  <a href="Anime.html" class="hover:text-yellow-400 transition hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] nav-link">Anime</a>
+  <a href="wallpaper.html" class="hover:text-yellow-400 transition hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] nav-link">Wallpapers</a>
+  <a href="about.html" class="hover:text-yellow-400 transition hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] nav-link">About us</a>
+</div>
+
+  <!-- SAME SEARCH INPUT MOVED ON PHONE -->
+  <div class="sm:hidden flex justify-center mt-4">
+    <div id="mobileSearchContainer"></div>
+  </div>
+
+</nav>
+
+
+    <!-- Main -->
+    <div class="main relative px-2">
+      <!-- Side Icon -->
+      <div id="sideIcons"
+        class="sideIcon hidden md:flex flex-col justify-start text-white text-xs absolute left-2 top-16 gap-24 z-10"
+      >
+        <div>
+          <img src="images/icons/moon.svg" alt="fire" class="w-7 ml-4" draggable="false" />
+          <p class="text-center">Moon</p>
+        </div>
+        <div>
+          <img src="images/icons/notebook.svg" alt="fire" class="w-7 ml-4" draggable="false" />
+          <p class="text-center">Death note</p>
+        </div>
+        <div>
+          <img src="images/icons/crown.svg" alt="fire" class="w-7 ml-4" draggable="false" />
+          <p class="text-center">Mahoraga</p>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div id="heroImage" class="pic w-full">
+        <img
+          src="images/wallpapers/ʟᴇᴠɪ.jfif"
+          alt="pic"
+          draggable="false"
+          class="w-full h-[250px] sm:h-[350px] md:h-[500px] object-cover px-2 md:pl-20 md:pr-3 md:-mt-14 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent),linear-gradient(to_right,transparent,black_20%)] [mask-composite:intersect] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent),linear-gradient(to_right,transparent,black_20%)]"
+        />
+      </div>
+
+      <!-- Button -->
+      <div id="animeBtn" class="btn mt-4 md:-mt-20 flex justify-center">
+          <button id="seeAnimeBtn"
+  class="group relative overflow-hidden px-8 py-3 border border-gray-400 text-white rounded-lg font-semibold transition-all duration-500 hover:scale-105 hover:border-white hover:shadow-[0_0_20px_rgba(255,255,255,0.25)] cursor-pointer"
+>
+  <span class="relative z-10">Click Here to See Animes</span>
+
+  <span
+    class="absolute inset-0 bg-gradient-to-r from-black/90 via-zinc-800/90 to-black/90 translate-y-full group-hover:translate-y-0 transition-transform duration-500"
+  ></span>
+</button>
+        </div>
+        <p
+  id="notFound"
+  class="hidden text-center text-yellow-400 mt-6 text-xl font-semibold"
+></p>
+      <hr id="hr1" class="mx-5 mt-2 text-white">
+
+<h1 id="downloadText" class="text-white text-center my-6">
+  If you wanna Download the PDF then Click on Purchase
+</h1>
+
+<hr id="hr2" class="mx-5 text-white">
+        
+
+ <!-- card section -->
+<section id="animeSection"  class="relative mt-10">
+
+  <!-- Background Image -->
+  <div class="absolute inset-0 -z-10 overflow-hidden">
+    <img
+      src="images/wallpapers/goku.jfif"
+      alt="background"
+      draggable="false"
+      class="w-full h-full object-cover opacity-20 select-none"
+    />
+    <div class="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/60 via-transparent to-[#0a0a0f]/80"></div>
+  </div>
+
+  <div class="px-4 sm:px-6 lg:px-10 py-10">
+
+    <div class="mb-6 flex items-center gap-3">
+      <span class="text-xs tracking-widest text-purple-700 uppercase">アニメコレクション</span>
+      <div class="flex-1 h-px bg-purple-900/50"></div>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
+
+      <!-- CARD 1 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://w0.peakpx.com/wallpaper/864/892/HD-wallpaper-silent-voice-anti-bully-respect.jpg" alt="A Silent Voice" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">A Silent Voice</p>
+          <p class="text-xs text-purple-400 mt-0.5">Koe no Katachi</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 2 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://c4.wallpaperflare.com/wallpaper/925/736/939/cuddle-mikasa-ackerman-shingeki-no-kyojin-eren-jeager-hd-wallpaper-preview.jpg" alt="Attack on Titan" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Attack on Titan</p>
+          <p class="text-xs text-purple-400 mt-0.5">Shingeki no Kyojin</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 3 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://m.gettywallpapers.com/wp-content/uploads/2024/06/Asta-Wallpaper-HD.jpg" alt="Black Clover" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Black Clover</p>
+          <p class="text-xs text-purple-400 mt-0.5">Asta – Black Bulls</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 4 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/736x/15/b9/ec/15b9ec753b81f3087dc06746e3cd89ba.jpg" alt="Demon Slayer" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Bleach</p>
+          <p class="text-xs text-purple-400 mt-0.5">Burīchi</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 5 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://wallpapercave.com/wp/wp11858854.jpg" alt="Jujutsu Kaisen" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Blue Lock</p>
+          <p class="text-xs text-purple-400 mt-0.5">Burū Rokku</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 6 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://m.gettywallpapers.com/wp-content/uploads/2021/10/Chainsaw-Man-images-4k.jpg" alt="Chainsaw Man" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Chainsaw Man</p>
+          <p class="text-xs text-purple-400 mt-0.5">Denji – Devil Hunter</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 7 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://c4.wallpaperflare.com/wallpaper/183/31/779/death-note-anime-selective-coloring-yagami-light-wallpaper-preview.jpg" alt="Death Note" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Death Note</p>
+          <p class="text-xs text-purple-400 mt-0.5">Light Yagami</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 8 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/originals/96/e8/3d/96e83d68c4d0414a2e8170dabd9fbb54.jpg" alt="Naruto" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Demons Slayer</p>
+          <p class="text-xs text-purple-400 mt-0.5">Kimetsu no Yaiba</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 9 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://admin.sportshackster.com/WallPaperMedia/PlayerWallPaperImage/disney-24_63863912407636.2.jpg" alt="One Piece" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Doraemon</p>
+          <p class="text-xs text-purple-400 mt-0.5">Doraemon</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 10 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/736x/24/dd/f7/24ddf723b783036fbb6d634044219daa.jpg" alt="Bleach" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">dragon ball super</p>
+          <p class="text-xs text-purple-400 mt-0.5">Doragon Bōru Sūpā</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 11 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/736x/52/ae/12/52ae1217c96dc2f1a59e35e6b853dc28.jpg" alt="FMA" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Gintama</p>
+          <p class="text-xs text-purple-400 mt-0.5">Gintama</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 12 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/236x/23/c1/de/23c1def3b08ea6f2b35d83c5a13cef58.jpg" alt="Tokyo Revengers" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Hell's Paradise</p>
+          <p class="text-xs text-purple-400 mt-0.5">Jigokuraku </p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 13 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://w0.peakpx.com/wallpaper/1016/714/HD-wallpaper-killua-killua-hxh-hxh.jpg" alt="HxH" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Hunter × Hunter</p>
+          <p class="text-xs text-purple-400 mt-0.5">Killua Zoldyck</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 14 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://wallpapercave.com/wp/wp13708729.png" alt="MHA" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Jujutsu Kaisen</p>
+          <p class="text-xs text-purple-400 mt-0.5">Jujutsu Kaisen</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 15 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://wallpapercave.com/wp/wp14099875.jpg" alt="Re:Zero" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Kaiju No. 8</p>
+          <p class="text-xs text-purple-400 mt-0.5"> Kaijū Hachigō</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 16 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/1200x/19/ba/29/19ba29f84ddd8d66f511e1dd9d673a09.jpg" alt="Vinland Saga" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Naruto</p>
+          <p class="text-xs text-purple-400 mt-0.5">Uzumaki Naruto</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 17 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://i.pinimg.com/736x/eb/30/c9/eb30c97c1a114ba9183221e14952e779.jpg" alt="SAO" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">one piece</p>
+          <p class="text-xs text-purple-400 mt-0.5">Wan Pīsu</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 18 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://wallpapercave.com/wp/wp14669448.jpg" alt="Spy x Family" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-center" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">One-Punch Man</p>
+          <p class="text-xs text-purple-400 mt-0.5">One-Punch Man</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 19 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://w0.peakpx.com/wallpaper/10/936/HD-wallpaper-ash-ketchum-hero-pokemon-super.jpg" alt="Pokemon" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Pokémon</p>
+          <p class="text-xs text-purple-400 mt-0.5">Ash Ketchum</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+      <!-- CARD 20 -->
+      <div class="anime-card bg-black/60 backdrop-blur-sm rounded-xl overflow-hidden border border-purple-900/60 text-white flex flex-col hover:-translate-y-1 hover:scale-105 hover:shadow-[0_12px_32px_rgba(168,85,247,0.3)] transition-all duration-300">
+        <img src="https://www.wallsnapy.com/img_gallery/sung-jin-woo-with-dual-daggers-in-black-and-white-style-art-solo-leveling-4k-mobile-wallpaper-872.jpg" alt="Solo Leveling" draggable="false" class="w-full h-56 sm:h-64 md:h-72 lg:h-80 object-cover object-top" />
+        <div class="p-3 flex-1">
+          <p class="font-bold text-sm tracking-wide text-purple-100">Solo Leveling</p>
+          <p class="text-xs text-purple-400 mt-0.5">Sung Jin-Woo</p>
+        </div>
+        <div class="flex justify-between items-center px-3 pb-3">
+          <span class="product-price font-bold text-sm text-purple-400">₹50</span>
+          <button class="add-to-cart bg-gradient-to-r from-violet-700 to-purple-500 text-white text-xs font-bold px-3 py-1.5 rounded-md hover:opacity-85 transition-opacity cursor-pointer">BUY</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+  <!-- Footer -->
+
+  <div class="footer text-white mt-16">
+
+  <!-- Logo -->
+  <div class="flex justify-center mb-10">
+    <img
+      src="images/gulshan1.png"
+      alt="logo"
+      draggable="false"
+      class="w-20 md:w-24 lg:w-28 h-auto">
+  </div>
+
+  <!-- Footer Links -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 lg:px-12">
+
+    <div>
+      <h1 class="font-bold mb-3">Shop</h1>
+      <p>All Products</p>
+      <p>Figures</p>
+      <p>Apparel</p>
+      <p>Accessories</p>
+      <p>Posters</p>
+    </div>
+
+    <div>
+      <h1 class="font-bold mb-3">Collections</h1>
+      <p>Gojo Satoru</p>
+      <p>Ryomen Sukuna</p>
+      <p>Toji Fushiguro</p>
+      <p>Hidden Inventory</p>
+      <p>Shibuya Incident</p>
+    </div>
+
+    <div>
+      <h1 class="font-bold mb-3">Help</h1>
+      <p>FAQs</p>
+      <p>Shipping</p>
+      <p>Returns</p>
+      <p>Track Orders</p>
+      <p>Contact Us</p>
+    </div>
+
+    <div>
+      <h1 class="font-bold mb-3">About</h1>
+      <p>Our Story</p>
+      <p>Privacy Policy</p>
+      <p>Terms & Conditions</p>
+
+      <div class="flex gap-4 mt-4">
+       <a href="https://www.instagram.com/a_gulshan_999?igsh=MThsdnZqdGV3MXZodQ=="><img src="images/icons/insta.svg" draggable="false" class="invert w-5 cursor-pointer"></a> 
+        <a href="https://www.threads.com/@a_gulshan_999"><img src="images/icons/twitter.svg" draggable="false" class="invert w-5 cursor-pointer"></a>
+        <a href="https://www.linkedin.com/in/gulshankumar274324280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"><img src="images/icons/linkedin.svg" draggable="false" class="invert w-5 cursor-pointer"></a>
+        <a href="mailto:gulshan935456@gmail.com"><img src="images/icons/email.svg" draggable="false" class="invert w-5 cursor-pointer"></a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Copyright -->
+  <div class="text-center text-xs text-gray-400 border-t border-gray-700 mt-10 py-5">
+    © 2026 Gulshan Library. All Rights Reserved.
+  </div>
+
+</div>
+
+    <script defer src="AnimeJs/script.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script defer src="cartJs/script.js"></script>
+  </body>
+</html>

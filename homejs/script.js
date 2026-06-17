@@ -1,3 +1,26 @@
+// navbar
+(() => {
+  const links = document.querySelectorAll(".nav-link");
+
+  const path = location.pathname.split("/").pop();
+
+  links.forEach((link) => {
+    const href = link.getAttribute("href");
+
+    if (!href) return;
+
+    const linkPage = href.split("/").pop();
+
+    if (linkPage === path) {
+      link.classList.add("active-link");
+    } else {
+      link.classList.remove("active-link");
+    }
+  });
+})();
+
+// end
+
 const track = document.getElementById("slider");
 const viewport = document.getElementById("sliderViewport");
 const cards = track.querySelectorAll(".card");
@@ -137,4 +160,15 @@ track.addEventListener("touchend", (e) => {
 
   // snap back with the CSS transition
   update();
+});
+
+// clear input
+
+document.querySelector(".join button").addEventListener("click", () => {
+  const input = document.getElementById("emailInput");
+
+  if (!input.value) return;
+
+  // ✅ clear input after click
+  input.value = "";
 });

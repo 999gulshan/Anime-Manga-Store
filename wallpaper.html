@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wallpapers</title>
+  </head>
+  <link rel="shortcut icon" href="images/gulshan1.png" type="image/x-icon" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    .active-link {
+      color: #facc15;
+      font-weight: 600;
+      background: rgba(250, 204, 21, 0.12);
+      padding: 4px 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+    }
+  </style>
+  <body class="bg-black w-full overflow-x-hidden">
+    <!-- Navbar -->
+    <div class="navbar flex flex-wrap justify-between items-center px-4">
+      <!-- Logo -->
+      <div class="logo">
+        <img
+          src="images/gulshan1.png"
+          alt="logo"
+          draggable="false"
+          class="w-16 h-16 md:w-20 md:h-20 m-2 md:m-5"
+        />
+      </div>
+
+      <!-- Menu -->
+      <div
+        class="itemList text-white flex flex-wrap justify-center gap-3 md:gap-14 text-xs md:text-base order-3 md:order-none w-full md:w-auto mt-2 md:mt-0"
+      >
+        <a href="home.html" class="nav-link"
+          ><h1
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+          >
+            Home
+          </h1></a
+        >
+        <a href="Anime.html" class="nav-link"
+          ><h1
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+          >
+            Anime
+          </h1></a
+        >
+        <a href="wallpaper.html" class="nav-link">
+          <h1
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+          >
+            Wallpapers
+          </h1></a
+        >
+
+        <a href="about.html" class="nav-link"
+          ><h1
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+          >
+            About us
+          </h1></a
+        >
+      </div>
+
+      <!-- Icons -->
+      <div
+        class="userInfo flex flex-row items-center gap-4 md:gap-5 mr-2 md:mr-8"
+      >
+        <button
+          id="logoutBtn"
+          class="hidden px-3 py-1 rounded cursor-pointer text-white transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+        >
+          Logout
+        </button>
+
+        <a href="cart.html" class="nav-link"
+          ><img
+            src="images/icons/cart.svg"
+            alt="cart"
+            class="w-5 md:w-6 cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block"
+            draggable="false"
+        /></a>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="main relative px-2">
+      <!-- Side Icon -->
+      <div
+        class="sideIcon hidden md:flex flex-col justify-start text-white text-xs absolute left-2 top-16 gap-24 z-10"
+      >
+        <div>
+          <img
+            src="images/icons/moon.svg"
+            alt="fire"
+            class="w-7 ml-4"
+            draggable="false"
+          />
+          <p class="text-center">Moon</p>
+        </div>
+        <div>
+          <img
+            src="images/icons/notebook.svg"
+            alt="fire"
+            class="w-7 ml-4"
+            draggable="false"
+          />
+          <p class="text-center">Death note</p>
+        </div>
+        <div>
+          <img
+            src="images/icons/crown.svg"
+            alt="fire"
+            class="w-7 ml-4"
+            draggable="false"
+          />
+          <p class="text-center">Mahoraga</p>
+        </div>
+      </div>
+
+      <!-- Hero Image -->
+      <div class="pic w-full">
+        <img
+          src="images/wallpapers/gaara.jfif"
+          alt="pic"
+          draggable="false"
+          class="w-full h-[250px] sm:h-[350px] md:h-[500px] object-cover px-2 md:pl-20 md:pr-3 md:-mt-14 [mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent),linear-gradient(to_right,transparent,black_20%)] [mask-composite:intersect] [-webkit-mask-image:linear-gradient(to_bottom,transparent,black_20%,black_80%,transparent),linear-gradient(to_right,transparent,black_20%)]"
+        />
+      </div>
+    </div>
+    <hr class="mx-5 mt-2 text-white" />
+
+    <h1 class="text-white text-center my-6">Download Wallpapers From Here</h1>
+
+    <hr class="mx-5 text-white" />
+
+    <!-- wallpapers -->
+
+    <div class="max-w-7xl mx-auto p-5">
+      <h1 class="text-3xl font-bold text-center mb-8 text-white">
+        Video Gallery
+      </h1>
+
+      <div
+        id="videoGallery"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      ></div>
+
+      <div class="text-center my-8">
+        <button
+          id="loadMoreBtn"
+          class="bg-yellow-500 hover:bg-yellow-600 text-black font-bold px-6 py-3 rounded-lg cursor-pointer"
+        >
+          Load More
+        </button>
+      </div>
+    </div>
+
+    <!-- end wallpapers -->
+
+    <hr class="mt-7 text-center align-middle mx-10" />
+    <!-- Footer -->
+
+    <div class="footer text-white mt-16">
+      <!-- Logo -->
+      <div class="flex justify-center mb-10">
+        <img
+          src="images/gulshan1.png"
+          alt="logo"
+          draggable="false"
+          class="w-20 md:w-24 lg:w-28 h-auto"
+        />
+      </div>
+
+      <!-- Footer Links -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 lg:px-12">
+        <div>
+          <h1 class="font-bold mb-3">Shop</h1>
+          <p>All Products</p>
+          <p>Figures</p>
+          <p>Apparel</p>
+          <p>Accessories</p>
+          <p>Posters</p>
+        </div>
+
+        <div>
+          <h1 class="font-bold mb-3">Collections</h1>
+          <p>Gojo Satoru</p>
+          <p>Ryomen Sukuna</p>
+          <p>Toji Fushiguro</p>
+          <p>Hidden Inventory</p>
+          <p>Shibuya Incident</p>
+        </div>
+
+        <div>
+          <h1 class="font-bold mb-3">Help</h1>
+          <p>FAQs</p>
+          <p>Shipping</p>
+          <p>Returns</p>
+          <p>Track Orders</p>
+          <p>Contact Us</p>
+        </div>
+
+        <div>
+          <h1 class="font-bold mb-3">About</h1>
+          <p>Our Story</p>
+          <p>Privacy Policy</p>
+          <p>Terms & Conditions</p>
+
+          <div class="flex gap-4 mt-4">
+            <a
+              href="https://www.instagram.com/a_gulshan_999?igsh=MThsdnZqdGV3MXZodQ=="
+              ><img
+                src="images/icons/insta.svg"
+                draggable="false"
+                class="invert w-5 cursor-pointer"
+            /></a>
+            <a href="https://www.threads.com/@a_gulshan_999"
+              ><img
+                src="images/icons/twitter.svg"
+                draggable="false"
+                class="invert w-5 cursor-pointer"
+            /></a>
+            <a
+              href="https://www.linkedin.com/in/gulshankumar274324280?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
+              ><img
+                src="images/icons/linkedin.svg"
+                draggable="false"
+                class="invert w-5 cursor-pointer"
+            /></a>
+            <a href="mailto:gulshan935456@gmail.com"
+              ><img
+                src="images/icons/email.svg"
+                draggable="false"
+                class="invert w-5 cursor-pointer"
+            /></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div
+        class="text-center text-xs text-gray-400 border-t border-gray-700 mt-10 py-5"
+      >
+        © 2026 Gulshan Library. All Rights Reserved.
+      </div>
+    </div>
+
+    <script defer src="wallpaperJS/wallpaper.js"></script>
+    <script type="module" src="auth.js"></script>
+  </body>
+</html>

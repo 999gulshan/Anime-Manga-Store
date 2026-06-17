@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cart</title>
+
+    <link rel="shortcut icon" href="images/gulshan1.png" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      body {
+        overflow-y: auto;
+      }
+      @media (min-width: 768px) {
+        body {
+          overflow: hidden;
+        }
+      }
+
+      .active-link {
+        color: #facc15;
+        font-weight: 600;
+        background: rgba(250, 204, 21, 0.12);
+        padding: 4px 10px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(250, 204, 21, 0.25);
+      }
+
+      .cart-scroll::-webkit-scrollbar {
+        width: 6px;
+      }
+      .cart-scroll::-webkit-scrollbar-thumb {
+        background: #444;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+
+  <body class="bg-gradient-to-br from-black via-gray-900 to-black text-white">
+    <!-- NAVBAR (SINGLE RESPONSIVE) -->
+    <div
+      class="border-b border-white/10 bg-black/40 backdrop-blur-lg sticky top-0 z-50"
+    >
+      <div
+        class="flex flex-wrap items-center justify-between px-4 md:px-8 py-3 gap-y-2"
+      >
+        <!-- LEFT: LOGO -->
+        <img
+          src="images/gulshan1.png"
+          class="w-12 md:w-14 h-12 md:h-14 rounded-full object-cover"
+        />
+
+        <!-- CENTER: MENU (always centered on desktop, wraps on mobile) -->
+        <div
+          class="order-3 md:order-2 w-full md:w-auto flex justify-center gap-4 md:gap-10 text-gray-300 text-xs md:text-base"
+        >
+          <a
+            href="home.html"
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block nav-link"
+            >Home</a
+          >
+          <a
+            href="Anime.html"
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block nav-link"
+            >Anime</a
+          >
+          <a
+            href="wallpaper.html"
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block nav-link"
+            >Wallpapers</a
+          >
+          <a
+            href="about.html"
+            class="cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block nav-link"
+            >About</a
+          >
+        </div>
+
+        <!-- RIGHT: ACTIONS -->
+        <div class="order-2 md:order-3 flex items-center gap-3">
+          <button
+            id="logoutBtn"
+            class="px-2 md:px-3 py-1 text-xs md:text-sm border border-gray-600 rounded hover:border-yellow-400 cursor-pointer"
+          >
+            Logout
+          </button>
+
+          <a href="cart.html">
+            <img
+              src="images/icons/cart.svg"
+              class="w-5 md:w-6 cursor-pointer transition-all duration-300 hover:text-yellow-400 hover:scale-110 hover:drop-shadow-[0_0_10px_rgba(250,204,21,0.8)] inline-block nav-link"
+            />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div
+      class="h-auto md:h-[calc(100vh-85px)] flex flex-col md:flex-row gap-3 p-3 overflow-hidden"
+    >
+      <!-- LEFT -->
+      <div
+        class="flex-1 bg-white/5 rounded-xl p-3 border border-white/10 flex flex-col overflow-hidden"
+      >
+        <h2 class="text-base font-semibold mb-2">Your Items</h2>
+
+        <div
+          id="cart-container"
+          class="flex-1 overflow-y-auto space-y-2 pr-1 cart-scroll"
+        ></div>
+      </div>
+
+      <!-- RIGHT -->
+      <div
+        class="w-full md:w-[320px] bg-white/5 rounded-xl p-3 border border-white/10 flex flex-col"
+      >
+        <h2 class="text-base font-semibold mb-2">Summary</h2>
+
+        <div class="text-xs space-y-2 text-gray-300">
+          <div class="flex justify-between">
+            <span>Items</span>
+            <span id="itemCount">0</span>
+          </div>
+
+          <div class="flex justify-between">
+            <span>Subtotal</span>
+            <span id="subtotal">₹0</span>
+          </div>
+        </div>
+
+        <!-- COUPON -->
+        <div class="mt-2 p-2 bg-black/40 rounded border border-white/10">
+          <div class="flex gap-2">
+            <input
+              id="couponInput"
+              class="flex-1 min-w-0 px-2 py-1 text-black text-xs rounded outline-none"
+              placeholder="coupon"
+            />
+
+            <button
+              onclick="applyCoupon()"
+              class="px-2 py-1 bg-green-500 text-[10px] rounded cursor-pointer"
+            >
+              Redeem
+            </button>
+          </div>
+          <p id="couponMsg" class="text-xs mt-1"></p>
+        </div>
+
+        <div class="mt-2 flex justify-between text-xs font-bold">
+          <span>Total</span>
+          <span id="total">₹0</span>
+        </div>
+
+        <button
+          id="buyBtn"
+          class="mt-auto w-full py-2 bg-yellow-400 text-black text-sm font-bold rounded-lg cursor-pointer"
+        >
+          Proceed to Buy
+        </button>
+      </div>
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script type="module" src="auth.js"></script>
+    <script defer src="cartJs/script.js"></script>
+  </body>
+</html>
